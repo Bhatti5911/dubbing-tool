@@ -12,11 +12,15 @@ import streamlit as st
 from dubbing_tool import dub_video, LANGUAGES, VOICE_STYLES
 
 st.set_page_config(page_title='Dubbing Tool — Multi Language', page_icon='🎙️')
+try:
+    st.set_option('server.maxUploadSize', 1024)
+except Exception:
+    pass
 st.title('🎙️ Dubbing Tool')
 st.caption('Video upload karo, language choose karo, dubbed video download karo. '
            'Original language aur male/female voice auto-detect hoti hai.')
 
-uploaded = st.file_uploader('Video file (max 300 MB)', type=['mp4', 'mov', 'mkv', 'webm', 'avi', 'm4v'])
+uploaded = st.file_uploader('Video file (max 1 GB)', type=['mp4', 'mov', 'mkv', 'webm', 'avi', 'm4v'])
 col1, col2 = st.columns(2)
 with col1:
     source = st.selectbox('Original language', ['auto'] + list(LANGUAGES),
