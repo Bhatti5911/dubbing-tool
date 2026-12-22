@@ -1,0 +1,8 @@
+faster-whisper
+flask
+deep-translator
+edge-tts
+sentencepiece
+minisbd
+# argostranslate install with: pip install --no-deps argostranslate
+# (stanza.py stub in this folder replaces its heavy torch dependency)
